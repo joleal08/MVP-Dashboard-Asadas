@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d3e8b",
+                        "secondary": "#06b6d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121620",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>Portal ASADA Parcelas de Quebrada Azul - Admin Dashboard</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 bg-background-dark text-slate-100 flex-shrink-0 flex flex-col fixed h-full z-50">
+<div class="p-6 border-b border-primary/20">
+<div class="flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white">water_drop</span>
+</div>
+<div>
+<h1 class="text-base font-bold leading-none tracking-tight">ASADA</h1>
+<p class="text-xs text-secondary font-medium uppercase tracking-widest">Parcelas de Quebrada Azul</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 py-6 space-y-2">
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-primary text-white" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-sm font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-primary/20 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Clients</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-primary/20 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-sm font-medium">Mass Billing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-primary/20 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-sm font-medium">GPS Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-primary/20 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+<span class="text-sm font-medium">Real-time Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 rounded-lg hover:bg-primary/20 text-slate-400 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-primary/10 rounded-xl p-4 border border-primary/20">
+<p class="text-xs text-slate-400 mb-2">Soporte Técnico</p>
+<button class="w-full bg-secondary hover:bg-secondary/90 text-white text-xs font-bold py-2 rounded-lg transition-colors uppercase tracking-wider">Contactar</button>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 p-8">
+<!-- Header -->
+<header class="flex items-center justify-between mb-8">
+<div class="flex-1 max-w-xl">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-12 pr-4 py-2.5 bg-white dark:bg-slate-800 border-none rounded-xl ring-1 ring-slate-200 dark:ring-slate-700 focus:ring-2 focus:ring-primary shadow-sm outline-none transition-all" placeholder="Search subscribers by name or ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-8">
+<div class="relative cursor-pointer">
+<span class="material-symbols-outlined text-slate-500 hover:text-primary transition-colors text-2xl">notifications</span>
+<span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold size-5 flex items-center justify-center rounded-full border-2 border-background-light">3</span>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="text-sm font-bold group-hover:text-primary transition-colors">Admin Portal</p>
+<p class="text-[11px] text-slate-500 font-medium">Quebrada Azul</p>
+</div>
+<div class="size-10 rounded-full bg-primary/20 border-2 border-primary overflow-hidden">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="Avatar image of the admin portal user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLf-xa48jLF8mYhbyNtWSMadbegxK2CDPQ5Kxq888YvzooDM-U7O20ll6itJAs0hOrsrkvz1yulnRSLSkwEdrfulwfcsrgJWmVLNo2yvI6utGAo_orfE1j1Z7PMAI0ucBcbliifnWH42UpYsg-9LDZZWkhk2pXJ5UzYFyhs6AcRSWUqXxdl9EwUXKVLtE2Je-O8d55YV_oAth96pBg54oZids_iiuoTt6fLmfvBSfChjdDopsmTprtYtlTXYGXLdUrRbbdphAlbD8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="grid grid-cols-12 gap-6 mb-8">
+<!-- Action CTA -->
+<div class="col-span-12">
+<button class="w-full bg-gradient-to-r from-primary to-secondary hover:opacity-95 text-white p-6 rounded-2xl shadow-lg flex items-center justify-between transition-transform active:scale-[0.99]">
+<div class="flex items-center gap-4">
+<div class="size-12 bg-white/20 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+</div>
+<div class="text-left">
+<h2 class="text-xl font-bold">Generar Facturación Mensual</h2>
+<p class="text-white/80 text-sm">Procesa lecturas y genera facturas para todos los abonados con 1 solo click.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 bg-white text-primary px-6 py-3 rounded-xl font-bold text-sm shadow-inner">
+<span class="material-symbols-outlined">play_circle</span>
+                            INICIAR PROCESO
+                        </div>
+</button>
+</div>
+<!-- KPI Cards -->
+<div class="col-span-12 md:col-span-4 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-start justify-between mb-4">
+<div class="size-10 bg-green-50 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600">payments</span>
+</div>
+<span class="text-green-600 text-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+                            +15%
+                        </span>
+</div>
+<p class="text-slate-500 text-sm font-medium mb-1">Recaudación del Mes</p>
+<h3 class="text-2xl font-bold">₡4,500,000</h3>
+<p class="text-xs text-slate-400 mt-4">Actualizado hace 5 min</p>
+</div>
+<div class="col-span-12 md:col-span-4 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-start justify-between mb-4">
+<div class="size-10 bg-primary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">sync</span>
+</div>
+<span class="text-slate-500 text-sm font-bold">145 / 200</span>
+</div>
+<p class="text-slate-500 text-sm font-medium mb-1">Lecturas Sincronizadas Hoy</p>
+<div class="w-full bg-slate-100 dark:bg-slate-700 h-2.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 72.5%;"></div>
+</div>
+<div class="flex items-center gap-2 mt-4">
+<span class="material-symbols-outlined text-xs text-blue-500">smartphone</span>
+<p class="text-[10px] text-slate-400 uppercase font-bold tracking-wider">Conectado a App Móvil</p>
+</div>
+</div>
+<div class="col-span-12 md:col-span-4 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-start justify-between mb-4">
+<div class="size-10 bg-secondary/10 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">savings</span>
+</div>
+</div>
+<p class="text-slate-500 text-sm font-medium mb-1">Ahorro vs Sistema Anterior</p>
+<h3 class="text-2xl font-bold text-secondary">₡10,000</h3>
+<p class="text-xs text-slate-400 mt-4">Calculado sobre costos operativos</p>
+</div>
+<!-- Chart Section -->
+<div class="col-span-12 lg:col-span-8 bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+<div class="flex items-center justify-between mb-8">
+<div>
+<h3 class="text-lg font-bold">Consumo vs. Pagos Recibidos</h3>
+<p class="text-sm text-slate-500">Histórico de los últimos 6 meses</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="size-3 bg-primary rounded-full"></div>
+<span class="text-xs font-medium text-slate-600">Consumo</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-3 bg-secondary rounded-full"></div>
+<span class="text-xs font-medium text-slate-600">Pagos</span>
+</div>
+</div>
+</div>
+<div class="relative h-64 w-full flex items-end justify-between gap-4 px-2">
+<!-- Chart Bars -->
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[40%]">
+<div class="w-3 bg-primary/20 rounded-t h-full"></div>
+<div class="w-3 bg-secondary rounded-t h-[80%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Ene</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[55%]">
+<div class="w-3 bg-primary/20 rounded-t h-full"></div>
+<div class="w-3 bg-secondary rounded-t h-[90%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Feb</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[70%]">
+<div class="w-3 bg-primary/20 rounded-t h-full"></div>
+<div class="w-3 bg-secondary rounded-t h-[75%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Mar</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[60%]">
+<div class="w-3 bg-primary/20 rounded-t h-full"></div>
+<div class="w-3 bg-secondary rounded-t h-[85%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Abr</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[85%]">
+<div class="w-3 bg-primary/20 rounded-t h-full"></div>
+<div class="w-3 bg-secondary rounded-t h-[95%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">May</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+<div class="w-full flex justify-center gap-1 items-end h-[100%]">
+<div class="w-3 bg-primary/20 rounded-t h-full"></div>
+<div class="w-3 bg-secondary rounded-t h-[80%]"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase font-bold text-primary">Jun</span>
+</div>
+</div>
+</div>
+<!-- Recent Activities -->
+<div class="col-span-12 lg:col-span-4 bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+<h3 class="text-lg font-bold mb-6">Estado del Sistema</h3>
+<div class="space-y-6">
+<div class="flex gap-4">
+<div class="size-8 bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-blue-500 text-lg">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-bold">Servidor TILOPAY Online</p>
+<p class="text-xs text-slate-500">Conexión estable con pasarela de pagos.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-8 bg-green-50 dark:bg-green-900/20 rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-green-500 text-lg">router</span>
+</div>
+<div>
+<p class="text-sm font-bold">Concentradores GPS (4/4)</p>
+<p class="text-xs text-slate-500">Todos los dispositivos transmitiendo.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="size-8 bg-amber-50 dark:bg-amber-900/20 rounded-full flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-amber-500 text-lg">warning</span>
+</div>
+<div>
+<p class="text-sm font-bold">Abonados en Mora (12)</p>
+<p class="text-xs text-slate-500">Recordatorios de pago pendientes de envío.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="col-span-12 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+<div class="px-8 py-6 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between">
+<h3 class="text-lg font-bold">Últimos Pagos Recibidos (Vía Tilopay)</h3>
+<button class="text-primary hover:text-primary/80 text-sm font-bold flex items-center gap-1 transition-colors">
+                            Ver todo el historial
+                            <span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-900/50">
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">ID Abonado</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Nombre del Cliente</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Monto Pagado</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Fecha</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Método</th>
+<th class="px-8 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+<td class="px-8 py-4 font-bold text-sm text-primary">TR-0422</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
+<img alt="MR initials" data-alt="Avatar icon for Maria Rodriguez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0459QNhtpHfipRrg19Hs9Y0LCO6PEff9Agh-OeVxaAa8A7iA_s5yJXtVrtmKBCdbKE-kfxdrOUEsTUricUoRFMrlnjHoH4Z0xm1OFGM0A08LbnUVa0J_EOyYSNighPG8Wjt5R7KGts1l-8Sb4CWdRu6q8oF0bLLtK9q0vyXdpQBlTui7KIZ_c77d_UWml6MVsKzsdQijfs6LSBtnH6tR1E3Cglss4ddLe_Q2VFMACAxCXtHnERUV62QTGf0xhq5dZf14hKeG1cZc"/>
+</div>
+<span class="text-sm font-medium">María Rodríguez</span>
+</div>
+</td>
+<td class="px-8 py-4 text-sm font-bold">₡12,450</td>
+<td class="px-8 py-4 text-sm text-slate-500">Hoy, 10:45 AM</td>
+<td class="px-8 py-4">
+<span class="text-[10px] font-bold bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded uppercase">VISA</span>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs font-bold">
+<span class="size-1.5 bg-green-500 rounded-full"></span>
+                                            Pagado
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+<td class="px-8 py-4 font-bold text-sm text-primary">TR-0155</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
+<img alt="JS initials" data-alt="Avatar icon for Juan Soto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN82mSnCqkjA45-dXvoayTJXFAH44aJJc-gXZzgyOAQSQF9Jg_5l4QfBhtiWytb5m8IADumNyf8595L-9JQ1pnTn4GQsmbrD9zT8w85cVbmPoyeU8zdUgUKDoi8HIPi7tmjvJTh_rlVdvIVYcSgARYP_fWU4y1aPQhMjEec37kaUYpOeM03MEn0YfIBXwKJ-fq6EgbDIGrT9g3RE01eYEJznzeL-K37ZA8pe2SUJmdk29KmoxndfhsLvBCKHEd9ARUVH5LIwAgpbI"/>
+</div>
+<span class="text-sm font-medium">Juan Soto</span>
+</div>
+</td>
+<td class="px-8 py-4 text-sm font-bold">₡8,900</td>
+<td class="px-8 py-4 text-sm text-slate-500">Hoy, 09:12 AM</td>
+<td class="px-8 py-4">
+<span class="text-[10px] font-bold bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded uppercase">MASTERCARD</span>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs font-bold">
+<span class="size-1.5 bg-green-500 rounded-full"></span>
+                                            Pagado
+                                        </span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-colors">
+<td class="px-8 py-4 font-bold text-sm text-primary">TR-0889</td>
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-100 flex items-center justify-center overflow-hidden">
+<img alt="LC initials" data-alt="Avatar icon for Lucia Castillo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcTWHvNBtLdusxX2YS6jFhzFijsVouTECjoTD5qq5r2FNL2tgAY0n-e1A1YzNCziyLLvueK3fzi2nX-YqIbzPsMAHTzJG24oDwHwrz8XWy0E4PteEkHrZ9JtAC4bbYiwTry65PjS-z4u03wrz2nBmLUziqM9Wxzpy3hvoCJjinkHsQpXTK-Ao615nBiPaztkzCSVzczi0md7UbV_NFfmaKe60C3f20iO-HJqmd1BLZweSCg1_3yv4fCMdeq8R4A5QKp5OUbLpw5VQ"/>
+</div>
+<span class="text-sm font-medium">Lucía Castillo</span>
+</div>
+</td>
+<td class="px-8 py-4 text-sm font-bold">₡15,200</td>
+<td class="px-8 py-4 text-sm text-slate-500">Ayer, 04:30 PM</td>
+<td class="px-8 py-4">
+<span class="text-[10px] font-bold bg-slate-100 dark:bg-slate-700 px-2 py-1 rounded uppercase">VISA</span>
+</td>
+<td class="px-8 py-4">
+<span class="inline-flex items-center gap-1 px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs font-bold">
+<span class="size-1.5 bg-green-500 rounded-full"></span>
+                                            Pagado
+                                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

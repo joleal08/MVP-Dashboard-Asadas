@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1d3e8b",
+                        "accent-aqua": "#2dd4bf",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121620",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-bar { transition: height 0.3s ease; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display min-h-screen pb-20">
+<!-- Header Navigation -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-primary rounded-lg p-1.5 text-white">
+<span class="material-symbols-outlined block">water_drop</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight text-primary">ASADA Parcelas de Quebrada Azul</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/10 text-primary">
+<span class="material-symbols-outlined">person</span>
+</button>
+</header>
+<main class="max-w-md mx-auto p-4 space-y-6">
+<!-- User Welcome Section -->
+<section class="flex flex-col gap-1">
+<h2 class="text-2xl font-bold">Hola, Juan Pérez</h2>
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">label</span>
+<span class="text-sm font-medium uppercase tracking-wider">Paja #1042</span>
+<span class="mx-1">•</span>
+<span class="text-sm">Quebrada Azul</span>
+</div>
+</section>
+<!-- Main Billing Card -->
+<div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-primary/5 overflow-hidden">
+<div class="bg-primary p-6 text-white">
+<p class="text-xs font-semibold uppercase tracking-widest opacity-80 mb-1">Monto Total a Pagar</p>
+<h3 class="text-4xl font-black">₡12,500</h3>
+<div class="mt-4 flex items-center gap-2 bg-white/10 w-fit px-3 py-1 rounded-full text-xs">
+<span class="material-symbols-outlined text-sm">event</span>
+                    Vence el: 15/05/2026
+                </div>
+</div>
+<div class="p-6 space-y-4">
+<button class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-xl flex flex-col items-center justify-center gap-2 shadow-lg shadow-primary/20">
+<span class="text-lg">Pagar ahora con Tilopay</span>
+<div class="flex items-center gap-3 opacity-90">
+<img alt="Visa Logo" class="h-4" data-alt="Visa credit card logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKCWFlBOnQVmk5cr941v6ayi0YlBzHKRuYLsbTyTzaYKtcAfdcXSlqZowEGNTRIXkdAswqnCK5x2XLNB-vxQbcv5l8RgiVMYy8oPRaVx0G-LoXg15yFkwvn9CWzF_bQCo8bvLt8tl2gwx1YyjCoIZc9kL0-uDtGaSv5Yb3JNUqL1VPx5tx7_8NKjkE6k1RExStvoFAMB_FjwPJze6bLgnpQhd8jnFzsOSgefqRBstCGYmbf4VFXl04BJFE_gQOVzTrqowDOtAROEk"/>
+<img alt="Mastercard Logo" class="h-4" data-alt="Mastercard credit card logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaBOtrcW6YEyol7B7sSTvx0bN7zDfRFlL5U1F33bzruJujWkSGEVLTd-4w6GPu3LcwWYa8c2tF3uQ5zy3L16-vedHiWU0yYeauPQ-qCz_ocvlefOD_EapaRxpRRNPI1WKxctL_RyxCoAUxss0DsyYMPsuxKha5VerPBoyDvIeQgqPK-RZ1S3lYvXkEKYm0SBkSebU8kPMylF3p7ISg2mZqj6QeoGohEYwGUc_gh3u9WR6AIpF4E9CExL49oqJhZfM0RoQ7ZJET_y0"/>
+</div>
+</button>
+<button class="w-full border-2 border-primary/10 hover:border-primary/20 bg-transparent text-primary font-semibold py-3 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+                    Descargar Factura PDF
+                </button>
+</div>
+</div>
+<!-- Mini Consumption Chart -->
+<section class="bg-white dark:bg-slate-800 rounded-xl p-5 shadow-sm border border-primary/5">
+<div class="flex justify-between items-end mb-6">
+<div>
+<h4 class="font-bold text-slate-800 dark:text-slate-100">Consumo de Agua</h4>
+<p class="text-xs text-slate-500">Últimos 3 meses (m³)</p>
+</div>
+<div class="text-right">
+<span class="text-2xl font-bold text-accent-aqua">14.2</span>
+<span class="text-xs font-medium text-slate-400">m³ avg</span>
+</div>
+</div>
+<div class="flex items-end justify-around h-32 gap-4 px-2">
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary/10 rounded-t-lg relative" style="height: 60%;">
+<div class="absolute inset-0 bg-primary/20 rounded-t-lg"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Feb</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-accent-aqua rounded-t-lg" style="height: 85%;"></div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Mar</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-2">
+<div class="w-full bg-primary rounded-t-lg" style="height: 75%;"></div>
+<span class="text-[10px] font-bold text-slate-400 uppercase">Abr</span>
+</div>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-primary/5 shadow-sm flex flex-col items-center text-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined">history</span>
+</div>
+<span class="text-sm font-semibold">Historial</span>
+</div>
+<div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-primary/5 shadow-sm flex flex-col items-center text-center gap-2">
+<div class="w-10 h-10 rounded-full bg-accent-aqua/10 text-accent-aqua flex items-center justify-center">
+<span class="material-symbols-outlined">report_problem</span>
+</div>
+<span class="text-sm font-semibold">Reportes</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-background-dark/90 backdrop-blur-lg border-t border-primary/10 px-6 py-2 pb-6 flex justify-between items-center z-50">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined fill-1">home</span>
+<span class="text-[10px] font-bold">Inicio</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="text-[10px] font-bold">Facturas</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="text-[10px] font-bold">Consumo</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="text-[10px] font-bold">Soporte</span>
+</a>
+</nav>
+</body></html>
